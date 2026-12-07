@@ -168,7 +168,7 @@ public final class ReLoqService extends TextToSpeechService {
             preferences.getBoolean("speakEmoji",true),
             VoiceSettings.bounded(preferences.getInt("emojiCompress",3),2,5),
             preferences.getBoolean("numberProcessing",false),
-            VoiceSettings.bounded(preferences.getInt("numberMode",0),0,3),
+            VoiceSettings.bounded(preferences.getInt("numberGrouping",0),0,3),
             preferences.getBoolean("splitCamelCase",true),
             preferences.getBoolean("punctProcessing",false),
             VoiceSettings.bounded(preferences.getInt("punctLevel",2),0,3));

@@ -1,5 +1,12 @@
 # Android release notes
 
+## 2.1.0
+
+- Removed the duplicate settings that 2.0.0 exposed in two places: the voice settings page no longer carries its own number reading mode or camel-case switch.
+- Number handling and camel-case splitting now live only in the original Apple Eloquence text-processing section of the main settings screen, with the existing number grouping control.
+- Speech keeps using the automatic number reading mode internally, so nothing changes audibly unless the text-processing options are changed.
+- Published as `apple-eloquence-android-arm64-2.1.0.apk` with version code 12010000; in-place update from 2.0.0 and 1.2.6 is supported.
+
 ## 2.0.0
 
 - Ported the ReLoq C 2.3.2 speech core and Android application into Apple Eloquence, the same engine revision as the current ReLoq C release.

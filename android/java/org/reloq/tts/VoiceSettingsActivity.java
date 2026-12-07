@@ -13,8 +13,8 @@ import android.widget.*;
 public final class VoiceSettingsActivity extends Activity {
     private LinearLayout content;
     private TextView tempoHelp;
-    private Spinner profiles,rates,pauses,models,numberModes;
-    private CheckBox androidRate,androidPitch,boost,tags,volumeGain,abbreviations,prediction,originalQuestions,mellowMode,originalAcousticClock,wordSegmentation,camelCase;
+    private Spinner profiles,rates,pauses,models;
+    private CheckBox androidRate,androidPitch,boost,tags,volumeGain,abbreviations,prediction,originalQuestions,mellowMode,originalAcousticClock,wordSegmentation;
     private RadioButton speedEciMode,speedWpmMode,pitchEciMode,pitchHertzMode;
     private RadioGroup speedModes,pitchModes;
     private Numeric speed,pitch,inflection,pitchDeclination,volume,head,roughness,breathiness;
@@ -232,13 +232,10 @@ public final class VoiceSettingsActivity extends Activity {
             "32 kHz","44.1 kHz","48 kHz"},settings.rate);
         mellowMode=check(R.string.mellow_mode,settings.mellowMode);
         pauses=select(R.string.pause_mode,getResources().getStringArray(R.array.pause_modes),settings.pauses);
-        numberModes=select(R.string.number_mode,getResources().getStringArray(R.array.number_modes),
-            preferences.getInt("numberMode",NumberReading.AUTO));
         abbreviations=check(R.string.abbreviation_dictionary,settings.abbreviations);
         prediction=check(R.string.phrase_prediction,settings.prediction);
         originalQuestions=check(R.string.original_questions,settings.originalQuestions);
         wordSegmentation=check(R.string.word_segmentation,settings.wordSegmentation);
-        camelCase=check(R.string.camel_case,settings.camelCase);
         tags=check(R.string.eci_tags,settings.tags);
         initializing=false;
     }
@@ -269,7 +266,6 @@ public final class VoiceSettingsActivity extends Activity {
         if(pitchDeclination!=null)s.pitchDeclination=pitchDeclination.get();
         s.mellowMode=mellowMode==null?preferences.getBoolean("mellowMode",false):mellowMode.isChecked();
         s.wordSegmentation=wordSegmentation==null?preferences.getBoolean("wordSegmentation",false):wordSegmentation.isChecked();
-        s.camelCase=camelCase==null?preferences.getBoolean("camelCase",false):camelCase.isChecked();
         if(originalAcousticClock!=null) {
             int bit=1<<clockUiLanguage;
             acousticClockMask=originalAcousticClock.isChecked()?acousticClockMask|bit:acousticClockMask&~bit;
@@ -278,8 +274,7 @@ public final class VoiceSettingsActivity extends Activity {
         s.tags=tags==null?preferences.getBoolean("tags",false):tags.isChecked();
         s.volumeGain=volumeGain==null?preferences.getBoolean("volumeGain",false):volumeGain.isChecked();
         Preferences.save(preferences,loadedProfile,s);
-        preferences.edit().putInt("profile",loadedProfile)
-            .putInt("numberMode",numberModes==null?NumberReading.AUTO:numberModes.getSelectedItemPosition()).apply();
+        preferences.edit().putInt("profile",loadedProfile).apply();
         BootPreferences.refresh(this);
     }
     private void updatePitchControls() {

@@ -3,6 +3,19 @@ package org.reloq.tts;
 import android.content.SharedPreferences;
 
 final class Preferences {
+    /** Earlier 1.2.x forks stored their number-grouping width in
+     *  "numberMode"; move it aside once so ReLoq C 2.x's own number mode
+     *  keeps its meaning and each setting stays reachable. */
+    static void migrateForkSettings(SharedPreferences p) {
+        if(p.getBoolean("forkSettingsMigrated",false))return;
+        int legacy=p.getInt("numberMode",-1);
+        SharedPreferences.Editor editor=p.edit().putBoolean("forkSettingsMigrated",true);
+        if(legacy>=0&&legacy<=3) {
+            if(p.getInt("numberGrouping",-1)<0)editor.putInt("numberGrouping",legacy);
+            editor.putInt("numberMode",NumberReading.AUTO);
+        }
+        editor.apply();
+    }
     static int clockMask(SharedPreferences p) {
         int max=(1<<Catalog.LANGUAGES.length)-1,mask=p.getInt("acousticClockMask",-1);
         if(mask>=0&&mask<=max)return mask;
@@ -20,7 +33,9 @@ final class Preferences {
         s.manualSpeed=p.getInt("manualSpeed",oldSpeed);s.speedWpmMode=p.getBoolean("speedWpmMode",true);
         s.abbreviations=p.getBoolean("abbreviations",true);s.prediction=p.getBoolean("prediction",false);
         s.originalQuestions=p.getBoolean("originalQuestions",false);
+        s.pitchDeclination=VoiceSettings.bounded(p.getInt("pitchDeclination",p.getBoolean("reducedPitchDeclination",false)?4:100),0,100);
         s.mellowMode=p.getBoolean("mellowMode",false);
+        s.volumeGain=p.getBoolean("volumeGain",false);
         s.wordSegmentation=p.getBoolean("wordSegmentation",false);
         s.camelCase=p.getBoolean("camelCase",false);
         s.acousticClockMask=clockMask(p);
@@ -50,7 +65,9 @@ final class Preferences {
             .putBoolean("speedWpmMode",s.speedWpmMode).putBoolean("rateBoost",s.rateBoost)
             .putBoolean("abbreviations",s.abbreviations).putBoolean("prediction",s.prediction)
             .putBoolean("originalQuestions",s.originalQuestions)
+            .putInt("pitchDeclination",VoiceSettings.bounded(s.pitchDeclination,0,100))
             .putBoolean("mellowMode",s.mellowMode)
+            .putBoolean("volumeGain",s.volumeGain)
             .putBoolean("wordSegmentation",s.wordSegmentation).putBoolean("camelCase",s.camelCase)
             .putInt("acousticClockMask",s.acousticClockMask&((1<<Catalog.LANGUAGES.length)-1))
             .putBoolean("eqEnabled",s.eqEnabled).putInt("eqPreset",s.eqPreset)

@@ -89,12 +89,20 @@ jobs:
       - name: Test Android update scheduling and Direct Boot
         run: |
           python3 android/test_auto_updates.py --java-home "$JAVA_HOME"
+          python3 android/test_update_compilation.py \
+            --java-home "$JAVA_HOME" \
+            --android-jar "$ANDROID_HOME/platforms/android-35/android.jar"
           python3 android/test_direct_boot.py --java-home "$JAVA_HOME"
           python3 android/test_settings.py \
             --java-home "$JAVA_HOME" \
             --android-jar "$ANDROID_HOME/platforms/android-35/android.jar" \
             --settings-only
           python3 android/test_translations.py
+
+      - name: Test Android language routing and dictionary feedback
+        run: |
+          python3 android/test_language_routing.py --java-home "$JAVA_HOME"
+          python3 android/test_dictionary_feedback.py --java-home "$JAVA_HOME"
 
       - name: Test EVDroid number, emoji, camel-case, regex, symbol words, and punctuation processing
         run: |
@@ -150,7 +158,7 @@ jobs:
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' |
             while IFS= read -r asset; do
               case "$asset" in
-                reloq-c-android-arm64-*.apk)
+                apple-eloquence-android-arm64-*.apk)
                   gh release delete-asset "$RELEASE_TAG" "$asset" --repo "$GITHUB_REPOSITORY" --yes
                   ;;
               esac
@@ -177,7 +185,7 @@ jobs:
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' |
             while IFS= read -r asset; do
               case "$asset" in
-                reloq-c-android-arm64-*.apk)
+                apple-eloquence-android-arm64-*.apk)
                   gh release delete-asset "$RELEASE_TAG" "$asset" --repo "$GITHUB_REPOSITORY" --yes
                   ;;
               esac

@@ -12,7 +12,8 @@ import sys
 import tempfile
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"nvda"))
+CORE=ROOT/"android/reloq-core"
+sys.path.insert(0,str(CORE/"nvda"))
 from _reloq_eci_direct import DirectEciEngine, PITCH_HZ
 
 NATIVE_WPM = 0x1017
@@ -21,7 +22,7 @@ NATIVE_WPM = 0x1017
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--java-home",type=Path,default=os.environ.get("JAVA_HOME"))
-    p.add_argument("--library",type=Path,default=ROOT/"eci/libreloq_eci.so")
+    p.add_argument("--library",type=Path,default=CORE/"eci/libreloq_eci.so")
     a=p.parse_args()
     if not a.java_home:p.error("--java-home is required")
     java=a.java_home.resolve()
@@ -35,6 +36,7 @@ def main():
             folder=build/name;folder.mkdir();folders.append(folder)
             (folder/"ENUmain.dic").write_bytes(b'cancellationtoken\t'+value+b'\n')
             (folder/"DEUmain.dic").write_bytes(b'TokenX\tbei\n')
+            (folder/"ARAmain.dic").write_bytes(b'TokenX\t'+value+b'\n')
         subprocess.run(["cc","-std=c11","-Wall","-Wextra","-Werror","-fPIC","-shared",
             "-I"+str(java/"include"),"-I"+str(java/"include/linux"),"-I"+str(ROOT/"include"),
             str(ROOT/"android/native/reloq_jni.c"),str(library),
@@ -55,8 +57,10 @@ def main():
                 native_voice=True)
             try:
                 if dictionaries!="-":with_engine.set_dictionary_path(dictionaries)
-                keys=(0x1010,0x100d,0x1008,0x1009,0x100e,0x100f,0x100a,0x1007,5,0x100c,0x100b,3,11,0x1015,0x1016,0x1017,0x1018,0x1019,0x101a,*range(0x1020,0x1034),0x101b,0x101c,0x101d)
-                for parameter,value in zip(keys,map(int,controls.split(','))):
+                keys=(0x1010,0x100d,0x1008,0x1009,0x100e,0x100f,0x100a,0x1007,5,0x100c,0x100b,3,11,0x1015,0x1016,0x1017,0x1018,0x1019,0x101a,*range(0x1020,0x1034),0x101b,0x101c,0x101d,0x1036)
+                values=list(map(int,controls.split(',')))
+                assert len(keys)==len(values), (len(keys),len(values))
+                for parameter,value in zip(keys,values):
                     if parameter==0x1008 and value>1000:
                         with_engine.set_parameter(PITCH_HZ,value-1000)
                     elif parameter==NATIVE_WPM:

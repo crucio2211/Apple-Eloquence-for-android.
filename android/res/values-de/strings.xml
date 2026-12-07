@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_updates">App-Updates</string>
     <string name="check_updates">Nach Updates suchen</string>
@@ -11,9 +11,11 @@
     <string name="browser_update">Download geöffnet. Nutze deinen Browser und die normale Android-Installation. Lass Play Protect eingeschaltet.</string>
     <string name="engine_help">Offline-Sprachausgabe. Wähle eine Sprache und Stimme für die Sprachprobe oder Apple Eloquence in den Android-Einstellungen zur Text-in-Sprache-Ausgabe.</string>
     <string name="language">Sprache</string>
+    <string name="auto_fallback">Basissprache für automatische Erkennung (Zahlen, Symbole, unbekannte Schriften)</string>
     <string name="profile">Stimme</string>
     <string name="sample_rate">Abtastrate</string>
     <string name="pause_mode">Pausen verkürzen</string>
+    <string name="number_mode">Zahlenlesung</string>
     <string name="sample_text">Text zum Vorlesen</string>
     <string name="speak">Testtext vorlesen</string>
     <string name="stop">Stoppen</string>
@@ -26,10 +28,16 @@
         <item>Am Ende</item>
         <item>Immer</item>
     </string-array>
+    <string-array name="number_modes">
+        <item>Wert</item>
+        <item>Ziffern</item>
+        <item>Automatisch</item>
+    </string-array>
     <string name="voice_settings">Sprache und Stimme</string>
     <string name="android_voice">Sprache und Stimme über Android steuern</string>
     <string name="android_rate">Geschwindigkeit über Android steuern</string>
     <string name="android_pitch">Tonhöhe über Android steuern</string>
+    <string name="android_controls">Geschwindigkeit und Tonhöhe über Android steuern</string>
     <string name="speed">Eigene Geschwindigkeit, Wörter pro Minute</string>
     <string name="pitch">Eigene Tonhöhe</string>
     <string name="rate_boost">Schnellsprechmodus</string>
@@ -41,8 +49,13 @@
     <string name="roughness">Rauheit</string>
     <string name="breathiness">Behauchtheit</string>
     <string name="reset_profile">Gewähltes Stimmenprofil zurücksetzen</string>
+    <string name="reset_done">Zurückgesetzt</string>
+    <string name="reset_not_needed">Zurücksetzen nicht erforderlich</string>
+    <string name="reset_equalizer">Equalizer zurücksetzen</string>
     <string name="output_settings">Sprachausgabe</string>
     <string name="eci_tags">ECI-Tags verarbeiten</string>
+    <string name="volume_gain">Lautstärkeverstärkung</string>
+    <string name="equalizer_settings">Equalizer-Einstellungen</string>
     <string name="dictionaries">Aussprachewörterbücher</string>
     <string name="community_dictionaries">Gemeinschaftswörterbücher verwenden</string>
     <string name="update_dictionaries">Gemeinschaftswörterbücher aus aktuellem Master aktualisieren</string>
@@ -54,7 +67,7 @@
     <string name="move_dictionary_up">Gewählte Datei nach vorne verschieben</string>
     <string name="move_dictionary_down">Gewählte Datei nach hinten verschieben</string>
     <string name="reload_dictionaries">Gewählte Dateien neu laden</string>
-    <string name="dictionary_help">Einträge aus Gemeinschafts- und eigenen Dic-Dateien nutzen die nativen Wörterbuchstufen. Wähle Sprache und Typ vor dem Hinzufügen einer Datei. Die Dateien verwenden Windows-1252. Spätere Dateien überschreiben frühere Einträge. Änderungen werden erkannt, wenn der Dateianbieter Änderungsdaten liefert; Neu laden liest die Quellen immer erneut. Die gewählte Onlinequelle wird bei der ersten Verwendung oder beim Aktualisieren heruntergeladen. Aktivierte Wörterbücher werden in den gerätegeschützten Speicher kopiert, damit sie nach einem Neustart schon vor dem ersten Entsperren verfügbar sind.</string>
+    <string name="dictionary_help">Wähle Sprache und Format. Für Eloquence-Dateien gilt der ausgewählte Wörterbuchtyp, für NVDA-Dateien die ausgewählte Stimme. Eigene Dateien funktionieren unabhängig von den Gemeinschaftswörterbüchern. Neu laden liest die Quellen erneut.</string>
     <string name="dictionary_working">Wörterbücher werden vorbereitet</string>
     <string name="dictionary_ready">Wörterbücher bereit</string>
     <string name="dictionary_error">Wörterbuchaktualisierung fehlgeschlagen: %1$s</string>
@@ -85,8 +98,11 @@
     <string name="dictionary_update_files_new">Neue Wörterbuchdateien: %1$d</string>
     <string name="dictionary_update_files_total">Wörterbuchdateien insgesamt: %1$d</string>
     <string name="dictionary_update_files_unknown">Die Anzahl neuer Wörterbuchdateien konnte nicht ermittelt werden.</string>
+    <string name="word_segmentation">Unbekannte englische Wörter zerlegen</string>
+    <string name="camel_case">Camel-Case-Wörter zerlegen (alle Sprachen)</string>
     <string name="original_questions">Ursprüngliche Frageintonation verwenden</string>
     <string name="mellow_mode">Weicher Modus (ab 16 kHz)</string>
+    <string name="original_acoustic_clock">Originalen Eloquence-Lauttakt für die ausgewählte Sprache verwenden (5 ms)</string>
     <string name="pitch_hz_mode">Tonhöhe in Hertz verwenden</string>
     <string name="pitch_hz_value">Grundtonhöhe in Hertz</string>
     <string name="pitch_hz_error">Bitte einen Wert von 1 bis 24000 Hz eingeben.</string>
@@ -104,7 +120,7 @@
     <string name="equalizer_mid">Mitten (dB)</string>
     <string name="equalizer_high">Höhen (dB)</string>
     <string-array name="equalizer_presets"><item>Ausgewogen</item><item>Warm</item><item>Hell</item><item>Sanft</item><item>Benutzerdefiniert</item></string-array>
-    <string name="equalizer_advanced">Erweiterte Filter…</string>
+    <string name="equalizer_advanced">Erweiterte Filter</string>
     <string name="filter_title">Erweiterte Equalizer-Filter</string>
     <string name="filter_select">Filter</string>
     <string name="filter_name">Filter</string>
@@ -113,6 +129,8 @@
     <string name="filter_gain">Verstärkung (dB)</string>
     <string name="filter_width" formatted="false">Bandbreite (% Oktave)</string>
     <string name="filter_nyquist" formatted="false">100 % entspricht einer Oktave. Frequenzen ab der halben Abtastrate sind ohne Wirkung.</string>
+    <string name="battery_check_normal">Berechtigungsprüfung: normal</string>
+    <string name="battery_check_missing">Berechtigungsprüfung: Akkuoptimierung fehlt. Zum Anfordern tippen.</string>
     <string name="automatic_updates">Automatisch nach App-Updates suchen</string>
     <string name="notification_settings">Benachrichtigungseinstellungen</string>
     <string name="notification_explanation">Erlaube Benachrichtigungen, um über neue Apple Eloquence-Versionen informiert zu werden. Ohne Benachrichtigungen kannst du weiterhin manuell suchen.</string>
@@ -120,9 +138,9 @@
     <string name="not_now">Jetzt nicht</string>
     <string name="update_notification_title">Apple Eloquence-Updates</string>
     <string name="update_notification_body">Version %1$s ist verfügbar. Zum Prüfen und Herunterladen öffnen.</string>
-    <string name="original_acoustic_clock">Use original Eloquence acoustic timing for the selected language (5 ms)</string>
-    <string name="dictionary_format">Dictionary file format</string>
-    <string name="dictionary_voice">Voices for NVDA dictionaries</string>
-    <string name="dictionary_all_voices">All voices</string>
-    <string-array name="dictionary_formats"><item>Detect automatically</item><item>NVDA</item><item>Eloquence</item></string-array>
+    <string name="dictionary_format">Wörterbuchformat</string>
+    <string name="dictionary_voice">Stimmen für NVDA-Wörterbücher</string>
+    <string name="dictionary_all_voices">Alle Stimmen</string>
+    <string-array name="dictionary_formats"><item>Automatisch erkennen</item><item>NVDA</item><item>Eloquence</item></string-array>
+    <string name="pitch_declination">Tonhöhenabsenkung (%)</string>
 </resources>

@@ -1,13 +1,13 @@
 # Apple Eloquence for Android — implementation and build guide
 
-Apple Eloquence for Android is an ARM64 Android application and system Text-to-Speech (TTS) service. This directory contains the Java application, native bridge, Android resources, tests, and build tooling. For the stable 1.2.6 feature list and compatibility notes, see [RELEASE_NOTES_1.2.6.md](RELEASE_NOTES_1.2.6.md).
+Apple Eloquence for Android is an ARM64 Android application and system Text-to-Speech (TTS) service. This directory contains the Java application, native bridge, Android resources, tests, and build tooling. For the stable 2.0.0 feature list and compatibility notes, see [RELEASE_NOTES_2.0.0.md](RELEASE_NOTES_2.0.0.md).
 
 ## Upstream sources and attribution
 
 This Android implementation is a feature-enhanced adaptation of existing open-source work. It does not claim that the underlying ECI engine or all Android application components were independently created here.
 
 - **[Mudb0y/Apple-Eloquence-ELF](https://github.com/Mudb0y/Apple-Eloquence-ELF)** — the Apple Eloquence ELF conversion project and its early Android integration scaffold. Its project-authored converter code is MIT-licensed. Its license separately describes Apple's extracted and converted binary artifacts, which remain subject to Apple's terms.
-- **[hozosch/ReLoq-C](https://github.com/hozosch/Reloq-C)** — the Android application and native pronunciation/acoustic core used as the principal integration baseline. The `reloq-core` submodule is pinned to upstream commit [`639b69eb51d0e05c51f6dcce62fb2004f32b9471`](https://github.com/hozosch/Reloq-C/commit/639b69eb51d0e05c51f6dcce62fb2004f32b9471). ReLoq C's original code is GPL-3.0-or-later; see its upstream [LICENSE](https://github.com/hozosch/Reloq-C/blob/639b69eb51d0e05c51f6dcce62fb2004f32b9471/LICENSE) and [NOTICE](https://github.com/hozosch/Reloq-C/blob/639b69eb51d0e05c51f6dcce62fb2004f32b9471/NOTICE).
+- **[hozosch/ReLoq-C](https://github.com/hozosch/Reloq-C)** — the Android application and native pronunciation/acoustic core used as the principal integration baseline. The `reloq-core` submodule is pinned to upstream commit [`d6a2124f3554c3a0d0cc577551f1a7b4ea7052e5`](https://github.com/hozosch/Reloq-C/commit/d6a2124f3554c3a0d0cc577551f1a7b4ea7052e5) (ReLoq C 2.3.2). ReLoq C's original code is GPL-3.0-or-later; see its upstream [LICENSE](https://github.com/hozosch/Reloq-C/blob/d6a2124f3554c3a0d0cc577551f1a7b4ea7052e5/LICENSE) and [NOTICE](https://github.com/hozosch/Reloq-C/blob/d6a2124f3554c3a0d0cc577551f1a7b4ea7052e5/NOTICE).
 - **[NVDA-IBMTTS-Driver](https://github.com/davidacm/NVDA-IBMTTS-Driver)** and other referenced projects retain their own attribution and license terms wherever their work is incorporated.
 
 The enhancements maintained in this repository include EVDroid-compatible number, emoji, and punctuation processing, camel-case handling, regular-expression dictionary support, and the Android application's integration and update flow. Upstream components remain credited to their respective authors. These links are source attributions, not statements of official affiliation or endorsement.
@@ -18,13 +18,13 @@ The enhancements maintained in this repository include EVDroid-compatible number
 |---|---|
 | Application | Apple Eloquence |
 | Package name | `org.reloq.tts` |
-| Manifest version | `1.2.6` |
+| Manifest version | `2.0.0` |
 | ABI | ARM64 (`arm64-v8a`) |
 | Minimum Android API | 26 (Android 8.0) |
 | Target Android API | 35 |
 | TTS service | `org.reloq.tts.ReLoqService` |
 
-The app currently provides 15 language variants, eight voice profiles, and output sample rates from 8 kHz to 48 kHz. See the root [README](../README.md) for the end-user feature summary.
+The app currently provides 16 language variants, eight voice profiles, and output sample rates from 8 kHz to 48 kHz. See the root [README](../README.md) for the end-user feature summary.
 
 ## Source layout
 
@@ -41,7 +41,7 @@ The app currently provides 15 language variants, eight voice profiles, and outpu
 Incoming speech text passes through the Android-side text-processing pipeline. Its options are exposed in the **Text processing** section of the settings screen.
 
 - **Emoji:** speaks emoji by name and can compress repeated occurrences of the same emoji name.
-- **Numbers:** optional number processing with digits, pairs, triplets, or quadruplets grouping.
+- **Numbers:** optional number processing with digits, pairs, triplets, or quadruplets grouping. The separate **Number reading** option on the voice settings page controls value, digit, and automatic reading of identifier-style numbers.
 - **Camel case:** optionally splits camel-case words into readable word boundaries.
 - **Punctuation:** optional punctuation processing with None, Some, Most, or All levels.
 - **Regular-expression dictionary:** separate settings screen for enabling, importing, editing, exporting, and managing regular-expression entries. Its enable switch is kept inside the regular-expression settings rather than in the main settings screen.
@@ -59,6 +59,9 @@ The settings app provides:
 - Eight voice profiles with model, head-size, roughness, breathiness, inflection, and volume controls.
 - Output sample rates of 8, 11.025, 16, 22.05, 32, 44.1, and 48 kHz.
 - An optional equalizer with Balanced, Warm, Bright, Smooth, and Custom presets; five independently configurable filters provide frequency, gain, and bandwidth controls. EQ is off by default and frequencies at or above the Nyquist limit are inactive.
+- Automatic language switching with a base-language fallback for numbers, symbols, and unknown scripts.
+- Voice settings and equalizer are separate pages reached from the main screen; the voice page holds number reading, pitch decline, volume gain, pauses, and per-language acoustic timing.
+- A battery-optimisation prompt on the main screen offers the system exemption that keeps scheduled speech and update checks reliable.
 - Pause behavior, abbreviation dictionary, phrase prediction, ECI tags, original question intonation, and mellow mode. **Use original Eloquence acoustic timing (5 ms)** can be selected per language; Castilian Spanish and Greek default to the original 5 ms clock, while other languages retain the 1 ms clock unless changed.
 
 Changes are saved as settings are adjusted. The app includes a speech test field and Stop button. To use the service system-wide, select **Apple Eloquence** in Android's Text-to-speech settings.
@@ -95,8 +98,8 @@ This rolling prerelease is intended for testing and is deliberately ignored by t
 ### Publishing a stable Android update
 
 1. Update `versionName` and increase `versionCode` in `AndroidManifest.xml`.
-2. Push a matching tag, for example `v1.2.6`.
-3. The Android workflow verifies that the tag matches `versionName`, builds `apple-eloquence-android-arm64-1.2.6.apk`, and uploads it to the stable GitHub Release tagged `v1.2.6`.
+2. Push a matching tag, for example `v2.0.0`.
+3. The Android workflow verifies that the tag matches `versionName`, builds `apple-eloquence-android-arm64-2.0.0.apk`, and uploads it to the stable GitHub Release tagged `v2.0.0`.
 
 The release page is [Apple Eloquence for Android — GitHub Releases](https://github.com/crucio2211/Apple-Eloquence-for-android./releases). The installed app checks stable releases only; the rolling `android-main` testing prerelease is not offered as a normal app update.
 
@@ -128,7 +131,7 @@ python3 android/build.py \
   --java-home "$JAVA_HOME" \
   --verified-dictionaries \
   --jobs 2 \
-  --output dist/apple-eloquence-android-arm64-1.2.6.apk
+  --output dist/apple-eloquence-android-arm64-2.0.0.apk
 ```
 
 Omit `--verified-dictionaries` when the build should independently refresh the current community dictionary data rather than use an already verified local snapshot. The build script creates the native ARM64 library, generates Java sources, compiles and packages the application, signs the APK, and validates its install-critical resources, signatures, ZIP alignment, and ARM64 ELF layout.
@@ -140,7 +143,7 @@ The workflow at `.github/workflows/android.yml` runs for relevant pushes, pull r
 1. Checks out the repository and pinned submodule.
 2. Sets up JDK 17, Android SDK Platform 35, Build Tools 35.0.1, and NDK 30.0.16248370.
 3. Tests app-update metadata, stable-versus-prerelease filtering, and version ordering.
-4. Runs the Android text-processing regression tests.
+4. Runs the settings, Direct Boot, translation, language-routing, dictionary-feedback, and text-processing regression tests.
 5. Builds and verifies the signed ARM64 APK.
 6. Uploads the APK as a 14-day workflow artifact.
 7. On successful builds from `main`, publishes or replaces the APK in the rolling `android-main` prerelease.

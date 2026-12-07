@@ -1,5 +1,16 @@
 # Android release notes
 
+## 2.0.0
+
+- Ported the ReLoq C 2.3.2 speech core and Android application into Apple Eloquence, the same engine revision as the current ReLoq C release.
+- Added automatic language switching with a per-language base fallback for numbers, symbols, and unknown scripts.
+- Added the new voice settings page with number reading modes, pitch decline control, volume gain, and per-language acoustic timing.
+- Added the dedicated equalizer page, the battery optimisation permission prompt, and transient feedback when community dictionaries update.
+- Kept the Apple Eloquence text pipeline: emoji names, number grouping, camel-case splitting, punctuation levels, symbol words, and regular-expression dictionaries.
+- Kept NVDA-format personal dictionaries and the Direct Boot service, and extended the pre-unlock support to the voice data check activity.
+- Moved the earlier number grouping setting aside during the first launch of 2.0.0 so the new number reading mode keeps its own meaning.
+- Published as `apple-eloquence-android-arm64-2.0.0.apk` with version code 12000000; in-place update from 1.2.6 is supported.
+
 ## 1.2.4
 
 - Restored Apple Eloquence branding throughout the Android launcher, app, and TTS service labels.

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_updates">Atualizações do aplicativo</string>
     <string name="check_updates">Verificar atualizações</string>
@@ -11,9 +11,11 @@
     <string name="browser_update">Download aberto. Use o navegador e a instalação normal do Android. Mantenha o Google Play Protect ativado.</string>
     <string name="engine_help">Síntese de voz offline. Escolha um idioma e uma voz para testar, ou selecione o Apple Eloquence nas configurações de conversão de texto em fala do Android.</string>
     <string name="language">Idioma</string>
+    <string name="auto_fallback">Idioma base para detecção automática (números, símbolos, scripts desconhecidos)</string>
     <string name="profile">Voz</string>
     <string name="sample_rate">Taxa de amostragem</string>
     <string name="pause_mode">Encurtar pausas</string>
+    <string name="number_mode">Leitura de números</string>
     <string name="sample_text">Texto para ler</string>
     <string name="speak">Ler texto de teste</string>
     <string name="stop">Parar</string>
@@ -26,10 +28,16 @@
         <item>No final</item>
         <item>Sempre</item>
     </string-array>
+    <string-array name="number_modes">
+        <item>Valor</item>
+        <item>Dígitos</item>
+        <item>Automático</item>
+    </string-array>
     <string name="voice_settings">Idioma e voz</string>
     <string name="android_voice">Controlar idioma e voz pelo Android</string>
     <string name="android_rate">Controlar velocidade pelo Android</string>
     <string name="android_pitch">Controlar tom pelo Android</string>
+    <string name="android_controls">Controlar velocidade e tom pelo Android</string>
     <string name="speed">Velocidade manual, palavras por minuto</string>
     <string name="pitch">Tom manual</string>
     <string name="rate_boost">Aumento de velocidade</string>
@@ -41,8 +49,13 @@
     <string name="roughness">Rouquidão</string>
     <string name="breathiness">Soprosidade</string>
     <string name="reset_profile">Redefinir a voz selecionada</string>
+    <string name="reset_done">Redefinido</string>
+    <string name="reset_not_needed">Nenhuma redefinição necessária</string>
+    <string name="reset_equalizer">Redefinir equalizador</string>
     <string name="output_settings">Saída de fala</string>
     <string name="eci_tags">Processar comandos ECI</string>
+    <string name="volume_gain">Ganho de volume</string>
+    <string name="equalizer_settings">Configurações do equalizador</string>
     <string name="dictionaries">Dicionários de pronúncia</string>
     <string name="community_dictionaries">Usar dicionários da comunidade</string>
     <string name="update_dictionaries">Atualizar dicionários da comunidade a partir do master atual</string>
@@ -54,7 +67,7 @@
     <string name="move_dictionary_up">Mover arquivo selecionado para antes</string>
     <string name="move_dictionary_down">Mover arquivo selecionado para depois</string>
     <string name="reload_dictionaries">Recarregar arquivos selecionados</string>
-    <string name="dictionary_help">Os dicionários da comunidade e as entradas Dic próprias usam as etapas de dicionário nativas. Escolha o idioma e o volume antes de adicionar um arquivo. Os arquivos usam a codificação Windows-1252. Os arquivos posteriores substituem as entradas dos anteriores. As alterações são monitoradas quando o provedor de documentos fornece metadados de modificação; Recarregar arquivos selecionados sempre lê as fontes de novo. A fonte escolhida é baixada no primeiro uso ou ao atualizar. Os dicionários ativados são copiados para o armazenamento protegido do dispositivo para que possam ser usados após a reinicialização, antes do primeiro desbloqueio.</string>
+    <string name="dictionary_help">Escolha o idioma e o formato. Os arquivos Eloquence usam o volume selecionado e os arquivos NVDA usam a voz selecionada. Os arquivos pessoais funcionam independentemente dos dicionários da comunidade. Recarregue os arquivos para lê-los novamente.</string>
     <string name="dictionary_working">Preparando os dicionários</string>
     <string name="dictionary_ready">Dicionários prontos</string>
     <string name="dictionary_error">Falha ao atualizar o dicionário: %1$s</string>
@@ -85,8 +98,11 @@
     <string name="dictionary_update_files_new">Novos arquivos de dicionário: %1$d</string>
     <string name="dictionary_update_files_total">Total de arquivos de dicionário: %1$d</string>
     <string name="dictionary_update_files_unknown">Não foi possível determinar o número de novos arquivos de dicionário.</string>
+    <string name="word_segmentation">Dividir palavras desconhecidas em inglês</string>
+    <string name="camel_case">Dividir palavras em camelCase (todos os idiomas)</string>
     <string name="original_questions">Usar a entonação original das perguntas</string>
     <string name="mellow_mode">Modo suave (a partir de 16 kHz)</string>
+    <string name="original_acoustic_clock">Usar o ritmo acústico original para o idioma selecionado (5 ms)</string>
     <string name="pitch_hz_mode">Usar tom em hertz</string>
     <string name="pitch_hz_value">Tom básico em hertz</string>
     <string name="pitch_hz_error">Digite um valor de 1 a 24000 Hz.</string>
@@ -104,7 +120,7 @@
     <string name="equalizer_mid">Médios (dB)</string>
     <string name="equalizer_high">Agudos (dB)</string>
     <string-array name="equalizer_presets"><item>Equilibrado</item><item>Quente</item><item>Brilhante</item><item>Suave</item><item>Personalizado</item></string-array>
-    <string name="equalizer_advanced">Filtros avançados…</string>
+    <string name="equalizer_advanced">Filtros avançados</string>
     <string name="filter_title">Filtros avançados do equalizador</string>
     <string name="filter_select">Filtro</string>
     <string name="filter_name">Filtro</string>
@@ -113,6 +129,8 @@
     <string name="filter_gain">Ganho (dB)</string>
     <string name="filter_width" formatted="false">Largura (% da oitava)</string>
     <string name="filter_nyquist" formatted="false">100% equivale a uma oitava. Frequências a partir da metade da taxa de amostragem ficam inativas.</string>
+    <string name="battery_check_normal">Verificação de permissões: normal</string>
+    <string name="battery_check_missing">Verificação de permissões: otimização de bateria ausente. Toque para solicitar.</string>
     <string name="automatic_updates">Buscar atualizações automaticamente</string>
     <string name="notification_settings">Configurações de notificações</string>
     <string name="notification_explanation">Permita notificações para saber quando houver novas versões do Apple Eloquence. Você também pode verificar manualmente.</string>
@@ -120,9 +138,9 @@
     <string name="not_now">Agora não</string>
     <string name="update_notification_title">Atualizações do Apple Eloquence</string>
     <string name="update_notification_body">A versão %1$s está disponível. Toque para verificar e baixar.</string>
-    <string name="original_acoustic_clock">Use original Eloquence acoustic timing for the selected language (5 ms)</string>
-    <string name="dictionary_format">Dictionary file format</string>
-    <string name="dictionary_voice">Voices for NVDA dictionaries</string>
-    <string name="dictionary_all_voices">All voices</string>
-    <string-array name="dictionary_formats"><item>Detect automatically</item><item>NVDA</item><item>Eloquence</item></string-array>
+    <string name="dictionary_format">Formato do dicionário</string>
+    <string name="dictionary_voice">Vozes para dicionários NVDA</string>
+    <string name="dictionary_all_voices">Todas as vozes</string>
+    <string-array name="dictionary_formats"><item>Detectar automaticamente</item><item>NVDA</item><item>Eloquence</item></string-array>
+    <string name="pitch_declination">Queda do tom (%)</string>
 </resources>

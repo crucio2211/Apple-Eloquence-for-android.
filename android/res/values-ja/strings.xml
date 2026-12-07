@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_updates">アプリの更新</string>
     <string name="check_updates">更新を確認</string>
@@ -11,9 +11,11 @@
     <string name="browser_update">ダウンロードを開きました。ブラウザーと Android の通常のインストール手順を使用してください。Play プロテクトは有効にしておいてください。</string>
     <string name="engine_help">オフラインの音声合成です。テストする言語と音声を選ぶか、Android のテキスト読み上げ設定で Apple Eloquence を選んでください。</string>
     <string name="language">言語</string>
+    <string name="auto_fallback">自動検出の基本言語（数字、記号、未知の文字体系）</string>
     <string name="profile">音声</string>
     <string name="sample_rate">サンプリング周波数</string>
     <string name="pause_mode">間を短くする</string>
+    <string name="number_mode">数字の読み方</string>
     <string name="sample_text">読み上げるテキスト</string>
     <string name="speak">テストテキストを読み上げ</string>
     <string name="stop">停止</string>
@@ -26,10 +28,16 @@
         <item>末尾のみ</item>
         <item>常に</item>
     </string-array>
+    <string-array name="number_modes">
+        <item>数値</item>
+        <item>数字</item>
+        <item>自動</item>
+    </string-array>
     <string name="voice_settings">言語と音声</string>
     <string name="android_voice">言語と音声を Android で制御</string>
     <string name="android_rate">速度を Android で制御</string>
     <string name="android_pitch">高さを Android で制御</string>
+    <string name="android_controls">速度と高さを Android で制御</string>
     <string name="speed">手動の速度、1 分あたりの単語数</string>
     <string name="pitch">手動の高さ</string>
     <string name="rate_boost">速度ブースト</string>
@@ -41,8 +49,13 @@
     <string name="roughness">声のかすれ</string>
     <string name="breathiness">息の混ざり具合</string>
     <string name="reset_profile">選択した音声プロファイルをリセット</string>
+    <string name="reset_done">リセットしました</string>
+    <string name="reset_not_needed">リセットは不要です</string>
+    <string name="reset_equalizer">イコライザーをリセット</string>
     <string name="output_settings">音声出力</string>
     <string name="eci_tags">ECI タグを処理</string>
+    <string name="volume_gain">音量ブースト</string>
+    <string name="equalizer_settings">イコライザー設定</string>
     <string name="dictionaries">発音辞書</string>
     <string name="community_dictionaries">コミュニティ辞書を使用</string>
     <string name="update_dictionaries">現在の master からコミュニティ辞書を更新</string>
@@ -54,7 +67,7 @@
     <string name="move_dictionary_up">選択したファイルを前へ移動</string>
     <string name="move_dictionary_down">選択したファイルを後へ移動</string>
     <string name="reload_dictionaries">選択したファイルを再読み込み</string>
-    <string name="dictionary_help">コミュニティ辞書と自分の Dic エントリーは、エンジン本来の辞書処理を使用します。ファイルを追加する前に、言語と辞書の種類を選んでください。ファイルの文字コードは Windows-1252 です。後のファイルのエントリーが、前のファイルのエントリーを上書きします。ドキュメントプロバイダーが更新情報を提供する場合は、変更を監視します。選択したファイルを再読み込みすると、必ず元のファイルを読み直します。選択したソースは初回使用時または更新時にダウンロードされます。 有効な辞書はデバイス保護ストレージにコピーされ、再起動後、最初のロック解除前から使用できます。</string>
+    <string name="dictionary_help">言語と形式を選択します。Eloquence辞書には選択した種類が、NVDA辞書には選択した音声が適用されます。個人辞書はコミュニティ辞書とは別に動作します。再読み込みで元のファイルを読み直します。</string>
     <string name="dictionary_working">辞書を準備しています</string>
     <string name="dictionary_ready">辞書の準備ができました</string>
     <string name="dictionary_error">辞書の更新に失敗しました：%1$s</string>
@@ -85,8 +98,11 @@
     <string name="dictionary_update_files_new">新しい辞書ファイル: %1$d</string>
     <string name="dictionary_update_files_total">辞書ファイルの合計: %1$d</string>
     <string name="dictionary_update_files_unknown">新しい辞書ファイル数を特定できませんでした。</string>
+    <string name="word_segmentation">未知の英単語を分割</string>
+    <string name="camel_case">キャメルケースの単語を分割（すべての言語）</string>
     <string name="original_questions">元の疑問文のイントネーションを使用</string>
     <string name="mellow_mode">ソフトモード（16 kHz 以上）</string>
+    <string name="original_acoustic_clock">選択した言語に元の音響タイミングを使用（5 ms）</string>
     <string name="pitch_hz_mode">音の高さをヘルツで設定</string>
     <string name="pitch_hz_value">基本音高（ヘルツ）</string>
     <string name="pitch_hz_error">1 から 24000 Hz の値を入力してください。</string>
@@ -104,7 +120,7 @@
     <string name="equalizer_mid">中音 (dB)</string>
     <string name="equalizer_high">高音 (dB)</string>
     <string-array name="equalizer_presets"><item>バランス</item><item>暖かい</item><item>明るい</item><item>滑らか</item><item>カスタム</item></string-array>
-    <string name="equalizer_advanced">詳細フィルター…</string>
+    <string name="equalizer_advanced">詳細フィルター</string>
     <string name="filter_title">イコライザーの詳細フィルター</string>
     <string name="filter_select">フィルター</string>
     <string name="filter_name">フィルター</string>
@@ -113,6 +129,8 @@
     <string name="filter_gain">ゲイン (dB)</string>
     <string name="filter_width" formatted="false">帯域幅 (オクターブの%)</string>
     <string name="filter_nyquist" formatted="false">100%は1オクターブです。サンプルレートの半分以上の周波数は無効です。</string>
+    <string name="battery_check_normal">権限チェック：正常</string>
+    <string name="battery_check_missing">権限チェック：バッテリー最適化が未設定です。タップして申請します。</string>
     <string name="automatic_updates">アプリの更新を自動的に確認</string>
     <string name="notification_settings">通知の設定</string>
     <string name="notification_explanation">新しい Apple Eloquence のバージョンを知るには通知を許可してください。手動で確認することもできます。</string>
@@ -120,9 +138,9 @@
     <string name="not_now">後で</string>
     <string name="update_notification_title">Apple Eloquence の更新</string>
     <string name="update_notification_body">バージョン %1$s が利用可能です。タップして確認し、ダウンロードします。</string>
-    <string name="original_acoustic_clock">Use original Eloquence acoustic timing for the selected language (5 ms)</string>
-    <string name="dictionary_format">Dictionary file format</string>
-    <string name="dictionary_voice">Voices for NVDA dictionaries</string>
-    <string name="dictionary_all_voices">All voices</string>
-    <string-array name="dictionary_formats"><item>Detect automatically</item><item>NVDA</item><item>Eloquence</item></string-array>
+    <string name="dictionary_format">辞書の形式</string>
+    <string name="dictionary_voice">NVDA辞書を使う音声</string>
+    <string name="dictionary_all_voices">すべての音声</string>
+    <string-array name="dictionary_formats"><item>自動判定</item><item>NVDA</item><item>Eloquence</item></string-array>
+    <string name="pitch_declination">ピッチの下降 (%)</string>
 </resources>

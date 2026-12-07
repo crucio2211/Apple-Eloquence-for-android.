@@ -12,13 +12,13 @@ This project is a feature-enhanced Android integration built on existing open-so
 |---|---|
 | Application name | Apple Eloquence |
 | Android package | `org.reloq.tts` |
-| Manifest version | `1.2.6` |
+| Manifest version | `2.0.0` |
 | Supported ABI | ARM64 (`arm64-v8a`) |
 | Minimum Android version | Android 8.0 (API 26) |
 | Android TTS integration | Selectable system speech engine |
 | Speech operation | Offline after installation and setup |
 
-The application currently includes **15 language variants** and **eight voice profiles**. Speech output can be configured from 8 kHz to 48 kHz. See the [1.2.6 stable release notes](android/RELEASE_NOTES_1.2.6.md) for version-specific changes and compatibility details.
+The application currently includes **16 language variants** and **eight voice profiles**. Speech output can be configured from 8 kHz to 48 kHz. See the [2.0.0 stable release notes](android/RELEASE_NOTES_2.0.0.md) for version-specific changes and compatibility details.
 
 ## Features
 
@@ -37,6 +37,7 @@ The current language catalogue includes:
 - Korean
 - Brazilian Portuguese
 - Greek
+- Aragonese
 
 Eight voice profiles are available: **Reed, Shelly, Bobby, Rocko, Glen, Sandy, Grandma, and Grandpa**.
 
@@ -54,6 +55,9 @@ Eight voice profiles are available: **Reed, Shelly, Bobby, Rocko, Glen, Sandy, G
 - Optional mellow mode at supported output rates.
 - Optional equalizer with presets, custom bass/midrange/treble adjustment, and five advanced filters with configurable frequency, gain, and bandwidth.
 - Optional scheduled stable-release update checks with notification opt-in; the app continues to ignore prereleases and drafts.
+- Automatic language switching, with a base language used for numbers, symbols, and unknown scripts.
+- Number reading modes (value, digits, automatic) and an optional pitch decline control, both on the dedicated voice settings page.
+- Optional volume gain and per-language original Eloquence acoustic timing.
 
 ### Text processing
 
@@ -89,14 +93,14 @@ Every successful Android APK build from the `main` branch (including a manual wo
 
 The in-app **App updates** checker ignores prereleases, so this continuous test build is not offered as a normal stable update. Pull-request builds and diagnostic/test artifacts remain in GitHub Actions and are not published as end-user releases.
 
-For a stable update, increase `versionName` and `versionCode` in `android/AndroidManifest.xml`, then push a matching tag such as `v1.2.6`. The Android workflow builds the versioned ARM64 APK and publishes it to the corresponding stable GitHub Release. The installed application uses the public Releases API and does not contain a personal GitHub token.
+For a stable update, increase `versionName` and `versionCode` in `android/AndroidManifest.xml`, then push a matching tag such as `v2.0.0`. The Android workflow builds the versioned ARM64 APK and publishes it to the corresponding stable GitHub Release. The installed application uses the public Releases API and does not contain a personal GitHub token.
 
 ## Upstream projects and attribution
 
 This project is an independent, feature-enhanced Android integration. It is not an official Apple application and is not affiliated with or endorsed by the upstream authors.
 
 - **[Mudb0y — Apple Eloquence ELF](https://github.com/Mudb0y/Apple-Eloquence-ELF)**: the Apple Eloquence ELF conversion project and its early Android integration scaffold. The project-authored converter code is MIT-licensed. Its license distinguishes that code from extracted or converted Apple binary artifacts, which remain subject to Apple's terms.
-- **[hozosch — ReLoq C](https://github.com/hozosch/Reloq-C)**: the Android application and native pronunciation/acoustic core used as the principal Android integration baseline. This repository's `android/reloq-core` submodule is pinned to upstream commit [`d7ddc963136e67ab693150ef54b68302f6856f01`](https://github.com/hozosch/Reloq-C/commit/d7ddc963136e67ab693150ef54b68302f6856f01).
+- **[hozosch — ReLoq C](https://github.com/hozosch/Reloq-C)**: the Android application and native pronunciation/acoustic core used as the principal Android integration baseline. This repository's `android/reloq-core` submodule is pinned to upstream commit [`d6a2124f3554c3a0d0cc577551f1a7b4ea7052e5`](https://github.com/hozosch/Reloq-C/commit/d6a2124f3554c3a0d0cc577551f1a7b4ea7052e5) (ReLoq C 2.3.2).
 - **[NVDA-IBMTTS-Driver](https://github.com/davidacm/NVDA-IBMTTS-Driver)** and other upstream projects retain their own attribution and license terms wherever their code or data is used.
 
 The enhancements maintained here include EVDroid-compatible number, emoji, and punctuation processing, camel-case handling, regular-expression and NVDA speech-dictionary support, per-language original Eloquence acoustic timing, and the Android application's integration and update flow. Upstream code remains credited to its respective authors.
@@ -123,7 +127,7 @@ python3 android/build.py \
   --java-home "$JAVA_HOME" \
   --verified-dictionaries \
   --jobs 2 \
-  --output dist/apple-eloquence-android-arm64-1.2.6.apk
+  --output dist/apple-eloquence-android-arm64-2.0.0.apk
 ```
 
 See [Android implementation and build notes](android/README.md) for the source layout, build requirements, test commands, and release workflow.
